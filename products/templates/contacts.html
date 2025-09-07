@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<main class="main">
+    <div class="container">
+        <section class="contact__section">
+            <h1 class="contact__section-title">Свяжитесь с нами</h1>
+            <div class="contact__section-content">
+                <form class="contact__section-form" method="post" action="{% url 'products:contact' %}">
+                    <div class="contact__section-inputs">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                    </div>
+
+                    <div class="contact__section-btns">
+                        <button class="btn btns__send" type="submit">Отправить</button>
+                    </div>
+                </form>
+                <div class="contact__section-list">
+                    <ul class="contact__social-list">
+                        <li>
+                            <a href="tel:89648999119" class="contact__social-links">
+                                <img src="{% static 'assets/icons/phone.svg' %}" alt="phone">
+                                8 (964) 89 99 119
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/" target="_blank" class="contact__social-links">
+                                <img src="{% static 'assets/icons/inst.svg' %}" alt="insta">
+                                INSTAGRAM
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:mebel_loft_anapa@mail.ru" target="_blank"
+                               class="contact__social-links">
+                                <img src="{% static 'assets/icons/mail.svg' %}" alt="mail">
+                                mebel_loft_anapa@mail.ru
+                            </a>
+                        </li>
+                    </ul>
+
+                    <p class="contact__adress">Г. Анапа, Анапское шоссе, 30 Ж/К Черное море</p>
+
+
+                </div>
+            </div>
+            <h1 class="contact__section-title">Адрес нашей компании</h1>
+            <div class="contact__card">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.6410667699083!2d69.28132867654028!3d41.31667140037801!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b2d901c2def%3A0x1bb221455121c6e8!2z0JPQu9Cw0LLQv9C-0YfRgtCw0LzRgg!5e0!3m2!1sru!2s!4v1755419407557!5m2!1sru!2s" width="1000" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+    </div>
+    <!-- /.container -->
+</main>
+{% endblock %}
